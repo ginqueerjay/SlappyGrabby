@@ -823,6 +823,9 @@ public sealed partial class Plugin {
                 changed |= plugin.ResetIcon("PenisSoftUp");
                 ImGui.TreePop();
                 }
+                ImGui.PushID("softpose");
+                changed |= SoftPoseEditor(config);
+                ImGui.PopID();
             }
             if(ImGui.TreeNode("Balls##ballsset")) {
             changed |= UiToggle("Ball physics##ballphysics", ref config.BallPhysics);

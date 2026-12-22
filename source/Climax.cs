@@ -300,7 +300,7 @@ public sealed partial class Plugin {
                 // (its length hard - as drawn, Customize+ and all: a soft one's shortened, so taken back out of that)
                 var restLength = length;
                 if(softStates.TryGetValue(actor, out var softNow) && softNow.Soft * (1f - softNow.InBlend) >= 0.002f)
-                    restLength = length / (1f - (1f - SoftLength) * SmoothStep(Math.Clamp(softNow.Soft * (1f - softNow.InBlend), 0f, 1f)));
+                    restLength = length / SoftLengthAt(CustomSoftPoseFor(actor), SmoothStep(Math.Clamp(softNow.Soft * (1f - softNow.InBlend), 0f, 1f)));
                 at = end + dir * past * restLength;
                 return float.IsFinite(at.X + at.Y + at.Z);
             }

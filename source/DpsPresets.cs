@@ -43,6 +43,7 @@ public sealed partial class Plugin {
         "SquirtAim", "MilkAim", "SquirtAimSide", "MilkAimSide", "SquirtPower", "MilkPower",
         // (penis, dangling, Grab Tits, the test toy)
         "PenisPermaSoft", "PermaDangle", "GrabTitsMode", "GrabTitsSpeed", "DpsToySpeed", "DpsToySize",
+        "PenisSoftPoseOn", "PenisSoftLength", "PenisSoftPose",
         // (cages: squirting in them - which cages are on is kept apart, "CagesOn")
         "CageSquirt", "CageSquirtStyle",
     };

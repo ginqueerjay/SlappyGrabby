@@ -386,14 +386,13 @@ public sealed partial class Plugin {
             softTouched.Clear();
             // (shorter: each bone pulled back toward the one before it - the base where it is, the tip coming in - and
             // each one's own stretch of the shaft squashed along it, so what hangs between them comes in too)
-            var length = 1f - (1f - SoftLength) * eased;
+            var custom = soft >= 0.002f ? CustomSoftPoseFor(actor) : null;
+            var length = SoftLengthAt(custom, eased);
             // (soft: the whole of it moved by the offset sliders - out from / into the body, up / down - as soft as it is)
             var (_, _, _, _, _, _, outCm, raiseCm) = PenisSwingOf(actor);
             if(soft >= 0.002f && MathF.Abs(outCm) + MathF.Abs(raiseCm) > 0.01f) {
-                int baseBone = BoneIndex(body, pose, ErectBones[0]), hipsBone = BoneIndex(body, pose, "j_kosi"), chestBone = BoneIndex(body, pose, "j_sebo_b");
-                var bodyUp = Vector3.UnitY;
-                if(hipsBone >= 0 && chestBone >= 0 && Read(pose, hipsBone, out var hipsAt, out _) && Read(pose, chestBone, out var chestAt, out _)) bodyUp = SafeNormal(chestAt - hipsAt, Vector3.UnitY);
-                var fwd = SafeNormal(Vector3.UnitZ - bodyUp * Vector3.Dot(bodyUp, Vector3.UnitZ), Vector3.UnitZ);
+                var baseBone = BoneIndex(body, pose, ErectBones[0]);
+                var (bodyUp, fwd) = SoftPoseAxes(body, pose);
                 if(baseBone >= 0) MoveSubtree(body, pose, baseBone, (fwd * outCm + bodyUp * raiseCm) * 0.01f * eased, softTouched);
             }
             for(var k = 1; k < ErectBones.Length && soft >= 0.002f; k++) {
@@ -418,6 +417,7 @@ public sealed partial class Plugin {
                 if(bone == null) continue;
                 bone->Scale.X *= thin; bone->Scale.Y *= thin; bone->Scale.Z *= thin;
             }
+            if(custom?.PenisSoftPose is { Length: > 0 } offsets) ApplySoftOffsets(body, pose, offsets, eased);
         }
         if(shrink >= 0.002f) ScaleBalls(body, pose, 1f - 0.2f * SmoothStep(Math.Clamp(shrink, 0f, 1f)));
     }
